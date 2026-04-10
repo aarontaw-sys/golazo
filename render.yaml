@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: golazo
+    runtime: node
+    plan: free
+    buildCommand: cd client && npm install && npx vite build
+    startCommand: node server/index.js
+    envVars:
+      - key: SPORTS_API_KEY
+        sync: false
+      - key: SPORTS_API_BASE_URL
+        value: https://v3.football.api-sports.io
+      - key: NODE_ENV
+        value: production
